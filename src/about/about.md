@@ -33,7 +33,6 @@ Austria
 ### Series
 
 - **Watching:** Dexter
-- **Finished:** The Mentalist
 
 ### Games
 
