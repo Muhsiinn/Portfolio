@@ -1,8 +1,8 @@
 ---
 title: "Random Scribbles"
 description: "Random cribbles need further literature nourishment"
-tags: ongoing,platic,tragedy
-draft:true 
+tags: "ongoing,platic,tragedy"
+draft: true
 ---
 
 Random - 1

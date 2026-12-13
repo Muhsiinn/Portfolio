@@ -2,6 +2,7 @@
 title: "Toothpaste"
 description: ""
 date: 2026-12-13
+draft: false
 ---
 
 As the pages went by, I felt a need for sleep.
