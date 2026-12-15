@@ -24,6 +24,24 @@ function imageDimensions(file) {
   return null;
 }
 
+function responsiveWebpSource(src) {
+  if (!src.startsWith('/assets/images/')) return null;
+  const inputPath = path.join('src', src.slice(1));
+  const sourceBase = inputPath.slice(0, inputPath.lastIndexOf('.'));
+  const candidates = [480, 800, 1200, 1280]
+    .map((width) => ({
+      path: sourceBase + '-' + width + '.webp',
+      url: sourceBase.slice('src'.length) + '-' + width + '.webp',
+      width
+    }))
+    .filter((candidate) => fs.existsSync(candidate.path));
+  if (!candidates.length) return null;
+  return {
+    srcset: candidates.map((candidate) => candidate.url + ' ' + candidate.width + 'w').join(', '),
+    sizes: '(max-width: 680px) calc(100vw - 68px), (max-width: 900px) calc(100vw - 136px), 700px'
+  };
+}
+
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(syntaxHighlight);
   eleventyConfig.setServerOptions({ host: '127.0.0.1' });
@@ -65,17 +83,22 @@ module.exports = function (eleventyConfig) {
       }
       token.attrSet('loading', 'lazy');
       token.attrSet('decoding', 'async');
-      if (!titleAttribute.startsWith('notebook:')) return renderImage(tokens, index, options, env, renderer);
-      token.attrs = (token.attrs || []).filter(([name]) => name !== 'title');
+      const hasNotebookCaption = titleAttribute.startsWith('notebook:');
+      if (hasNotebookCaption) token.attrs = (token.attrs || []).filter(([name]) => name !== 'title');
+      const responsiveSource = responsiveWebpSource(src);
+      const image = renderImage(tokens, index, options, env, renderer);
+      const responsiveImage = responsiveSource
+        ? '<picture><source type="image/webp" srcset="' + responsiveSource.srcset + '" sizes="' + responsiveSource.sizes + '">' + image + '</picture>'
+        : image;
+      if (!hasNotebookCaption) return responsiveImage;
       const captionMatch = titleAttribute.match(/(?:^|;)caption=([^;]+)/);
       const creditMatch = titleAttribute.match(/(?:^|;)credit=([^;]+)/);
       let caption = captionMatch ? captionMatch[1] : '';
       let credit = creditMatch ? creditMatch[1] : '';
       try { caption = decodeURIComponent(caption); } catch {}
       try { credit = decodeURIComponent(credit); } catch {}
-      const image = renderImage(tokens, index, options, env, renderer);
       const captionHtml = caption || credit ? '<figcaption>' + (caption ? md.utils.escapeHtml(caption) : '') + (credit ? '<span class="figure-credit">' + md.utils.escapeHtml(credit) + '</span>' : '') + '</figcaption>' : '';
-      return '<figure class="notebook-figure">' + image + captionHtml + '</figure>';
+      return '<figure class="notebook-figure">' + responsiveImage + captionHtml + '</figure>';
     };
   });
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
@@ -130,7 +153,8 @@ module.exports = function (eleventyConfig) {
     if (this.outputPath && this.outputPath.endsWith('.html')) {
       return content
         .replace(/<p>(<figure class="notebook-figure">[\s\S]*?<\/figure>)<\/p>/g, '$1')
-        .replace(/(src|href)="\/assets\//g, '$1="/Portfolio/assets/');
+        .replace(/(src|href)="\/assets\//g, '$1="/Portfolio/assets/')
+        .replace(/srcset="([^"]*)"/g, (match, srcset) => 'srcset="' + srcset.replace(/(^|,\s*)\/assets\//g, '$1/Portfolio/assets/') + '"');
     }
     return content;
   });
