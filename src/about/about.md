@@ -1,6 +1,5 @@
 ---
 title: "About"
-description: "A little about Muhsin, his interests, and this notebook."
 layout: "layouts/page.njk"
 permalink: "/about/"
 draft: false

@@ -1,7 +1,6 @@
 ---
 title: Letter To Sylvia
 migrationReview: true
-description: A notebook entry by Muhsin about letter to sylvia00.
 tags: []
 draft: false
 featured: true

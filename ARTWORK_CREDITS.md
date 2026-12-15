@@ -68,19 +68,19 @@ credit = "Original SVG illustration"
 file = "projects/ai/layered-network.svg"
 section = "ai"
 exclude = true
-credit = "Original technical diagram, retained as a source asset"
+credit = "Creator-made diagram, retained as a source asset"
 
 [[illustration]]
 file = "projects/ai/computational-graph.svg"
 section = "ai"
 exclude = true
-credit = "Original technical diagram, retained as a source asset"
+credit = "Creator-made diagram, retained as a source asset"
 
 [[illustration]]
 file = "projects/neuroscience-psychiatry/neuron-cell.svg"
 section = "neuroscience-psychiatry"
 exclude = true
-credit = "Original technical diagram, retained as a source asset"
+credit = "Creator-made diagram, retained as a source asset"
 
 [[illustration]]
 file = "projects/neuroscience-psychiatry/prediction-loop.svg"
@@ -92,13 +92,13 @@ credit = "Original conceptual diagram, not a validated clinical model"
 file = "projects/other/data-workflow.svg"
 section = "other"
 exclude = true
-credit = "Original technical diagram, retained as a source asset"
+credit = "Creator-made diagram, retained as a source asset"
 
 [[illustration]]
 file = "projects/other/decision-tree.svg"
 section = "other"
 exclude = true
-credit = "Original technical diagram, retained as a source asset"
+credit = "Creator-made diagram, retained as a source asset"
 
 [[illustration]]
 file = "projects/ai/quiet-nodes.svg"
@@ -220,7 +220,7 @@ credit = "Original abstract neuron study"
 file = "projects/neuroscience-psychiatry/memory-trace.svg"
 section = "neuroscience-psychiatry"
 alt = ""
-credit = "Original abstract study"
+credit = "Creator-made abstract study"
 
 [[illustration]]
 file = "projects/other/open-leaves.svg"
@@ -238,25 +238,25 @@ credit = "Original abstract window study"
 file = "projects/other/paper-stack.svg"
 section = "other"
 alt = ""
-credit = "Original abstract study"
+credit = "Creator-made abstract study"
 
 [[illustration]]
 file = "blog/folded-letter.svg"
 section = "blog"
 alt = ""
-credit = "Original abstract study"
+credit = "Creator-made abstract study"
 
 [[illustration]]
 file = "blog/quiet-typewriter.svg"
 section = "blog"
 alt = ""
-credit = "Original abstract study"
+credit = "Creator-made abstract study"
 
 [[illustration]]
 file = "blog/window-reader.svg"
 section = "blog"
 alt = ""
-credit = "Original abstract study"
+credit = "Creator-made abstract study"
 
 [[illustration]]
 file = "blog/profile-study.png"
@@ -270,13 +270,13 @@ credit = "Original generated figure study; not a historical portrait"
 file = "scrapper/fleeting-thought.svg"
 section = "scrapper"
 alt = ""
-credit = "Original abstract study"
+credit = "Creator-made abstract study"
 
 [[illustration]]
 file = "scrapper/loose-thread.svg"
 section = "scrapper"
 alt = ""
-credit = "Original abstract study"
+credit = "Creator-made abstract study"
 
 [[illustration]]
 file = "scrapper/pressed-leaf.svg"

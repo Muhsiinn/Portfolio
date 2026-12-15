@@ -1,6 +1,5 @@
 ---
 title: "Toothpaste"
-description: "No description so far"
 date: 2026-12-13
 draft: false
 ---

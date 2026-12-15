@@ -89,7 +89,7 @@ function resolveTitle(data) {
 
 function resolveDescription(data) {
   if (data.description !== undefined && data.description !== null && String(data.description).trim()) return String(data.description).trim();
-  return firstParagraph(rawInput(data));
+  return '';
 }
 
 function resolveDate(data) {

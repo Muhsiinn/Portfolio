@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>{{ pageTitle or title or site.shortName }}</title>
-  <meta name="description" content="{{ description or site.description }}">
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
   <link rel="canonical" href="{{ site.url }}{{ page.url | url }}">
   <meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}">
   <meta property="og:title" content="{{ pageTitle or title or site.shortName }}">
-  <meta property="og:description" content="{{ description or site.description }}">
+  {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
   <meta property="og:url" content="{{ site.url }}{{ page.url | url }}">
   <meta name="twitter:card" content="summary">
   <meta property="og:image" content="{{ site.url }}{{ '/assets/images/home/brain-study.webp' | url }}">
-  <script type="application/ld+json">{{ {
+  <script type="application/ld+json">{
     "@context": "https://schema.org",
-    "@type": (page.url == "/" and "WebSite" or "Person"),
-    "name": site.name,
-    "description": description or site.description,
-    "url": site.url + (page.url | url),
-    "author": { "@type": "Person", "name": site.name }
-  } | jsonSafe | safe }}</script>
+    "@type": "{{ page.url == '/' and 'WebSite' or 'Person' }}",
+    "name": {{ site.name | jsonSafe | safe }}{% if description %},
+    "description": {{ description | jsonSafe | safe }}{% endif %},
+    "url": {{ (site.url + (page.url | url)) | jsonSafe | safe }},
+    "author": { "@type": "Person", "name": {{ site.name | jsonSafe | safe }} }
+  }</script>
   <link rel="alternate" type="application/atom+xml" title="Muhsin's notebook" href="{{ '/feed.xml' | url }}">
   <link rel="alternate" type="application/atom+xml" title="Blogs" href="{{ '/thoughts/blogs/feed.xml' | url }}">
   <link rel="alternate" type="application/atom+xml" title="Reading Notes" href="{{ '/thoughts/reading/feed.xml' | url }}">
@@ -53,7 +53,7 @@
   </header>
   <main id="main">{{ content | safe }}</main>
   <footer class="site-footer">
-    <a href="{{ '/' | url }}">Muhsin's notebook</a><span>A personal notebook, kept with curiosity.</span>
+    <a href="{{ '/' | url }}">Muhsin's notebook</a>
     {% for name, url in site.socials %}<a href="{{ url }}" rel="me">{{ name }}</a>{% endfor %}
     <a href="{{ '/feed.xml' | url }}">RSS</a><a class="email-contact" href="#contact" data-email-code="96,120,101,126,100,99,108,101,96,105,77,125,127,98,121,98,99,35,96,104">Contact</a>
     <small>© <span data-year>2026</span></small>

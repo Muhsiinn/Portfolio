@@ -10,14 +10,12 @@ permalink: /thoughts/index.html
   {% set noteItems = collections.notes %}
   {% set dailyItems = collections.dailyNotes %}
   {% set categories = [
-    {title:'Blogs', href:'/thoughts/blogs/', description:'Essays, explanations, technical writing, and reflections.', items:blogItems, mark:'01'},
-    {title:'Reading Notes', href:'/thoughts/reading/', description:'Ideas kept close to the books, papers, and articles that prompted them.', items:readingItems, mark:'02'},
-    {title:'Notes', href:'/thoughts/notes/', description:'Small discoveries, experiments, questions, and daily entries.', items:noteItems, mark:'03'}
+    {title:'Blogs', href:'/thoughts/blogs/', items:blogItems, mark:'01'},
+    {title:'Reading Notes', href:'/thoughts/reading/', items:readingItems, mark:'02'},
+    {title:'Notes', href:'/thoughts/notes/', items:noteItems, mark:'03'}
   ] %}
   <header class="thoughts-intro">
-    <div><p class="eyebrow">MUHSIN'S NOTEBOOK · {{ collections.thoughts | length }} ENTRIES</p><h1>Thoughts</h1>
-      <p class="lede">A place for things I am trying to understand: ideas from reading, experiments that teach me something, and observations too small to become an essay.</p></div>
-    <span class="thoughts-pencil" aria-hidden="true">field notes<br>— kept along the way</span>
+    <div><p class="eyebrow">MUHSIN'S NOTEBOOK · {{ collections.thoughts | length }} ENTRIES</p><h1>Thoughts</h1></div>
   </header>
   <section class="thought-category-grid" aria-label="Writing categories">
     {% for category in categories %}{% set recent = category.items[0] %}
@@ -26,7 +24,6 @@ permalink: /thoughts/index.html
     <article class="thought-category thought-category-{{ loop.index }}">
       <div class="thought-category-top"><span class="eyebrow">{{ category.mark }} / 03</span><span class="thought-count">{{ count }} {% if count == 1 %}entry{% else %}entries{% endif %}</span></div>
       <h2><a href="{{ category.href | url }}">{{ category.title }}<span aria-hidden="true"> ↗</span></a></h2>
-      <p>{{ category.description }}</p>
       {% if recent %}<a class="thought-representative" href="{{ recent.url | url }}"><span class="eyebrow">LATEST</span><strong>{{ recent.data.title }}</strong><time>{{ recent.data.date | date }}</time></a>
       {% else %}<span class="thought-representative thought-empty lazy-placeholder"><span class="eyebrow">PLACEHOLDER</span><strong>{{ site.emptySection }}</strong></span>{% endif %}
       <a class="thought-archive-link" href="{{ category.href | url }}">Browse {{ category.title }} <span aria-hidden="true">→</span></a>
