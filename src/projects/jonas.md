@@ -12,7 +12,7 @@ tags:
 status: "Completed"
 featured: false
 draft: false
-github: "https://github.com/Muhsiinn/Jonas"
+ollama: "ollama run muhsinahmdtk/Jonas"
 ---
 
 # Jonas: Your Personal Austrian German Tutor
