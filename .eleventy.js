@@ -115,13 +115,15 @@ module.exports = function (eleventyConfig) {
     .sort((a, b) => a.data.title.localeCompare(b.data.title)));
   const visible = (item) => (!item.data.draft || process.env.ELEVENTY_ENV !== 'production') && !item.data.archived;
   const activeProjects = (api) => api.getFilteredByGlob('src/projects/**/*.md').filter(visible);
-  eleventyConfig.addCollection('completedProjects', (api) => activeProjects(api).filter((item) => item.data.status === 'Completed'));
-  eleventyConfig.addCollection('ongoingProjects', (api) => activeProjects(api).filter((item) => item.data.status !== 'Completed'));
-  const dated = (a, b) => (b.data.date ? new Date(b.data.date).getTime() : 0) - (a.data.date ? new Date(a.data.date).getTime() : 0);
   const tagList = (value) => (Array.isArray(value) ? value : String(value || '').split(','))
     .map((tag) => String(tag).trim().toLowerCase())
     .filter(Boolean);
   const hasAnyTag = (item, names) => tagList(item.data.tags).some((tag) => names.includes(tag));
+  const isVibecoded = (item) => hasAnyTag(item, ['vibecoded']) || String(item.data.category || '').trim().toLowerCase() === 'vibecoded';
+  eleventyConfig.addCollection('completedProjects', (api) => activeProjects(api).filter((item) => item.data.status === 'Completed' && !isVibecoded(item)));
+  eleventyConfig.addCollection('ongoingProjects', (api) => activeProjects(api).filter((item) => item.data.status !== 'Completed' && !isVibecoded(item)));
+  eleventyConfig.addCollection('vibecodedProjects', (api) => activeProjects(api).filter(isVibecoded).sort((a, b) => a.data.title.localeCompare(b.data.title)));
+  const dated = (a, b) => (b.data.date ? new Date(b.data.date).getTime() : 0) - (a.data.date ? new Date(a.data.date).getTime() : 0);
   eleventyConfig.addCollection('blogs', (api) => api.getFilteredByGlob('src/thoughts/blogs/**/*.md').filter(visible).sort(dated));
   eleventyConfig.addCollection('readingNotes', (api) => api.getFilteredByGlob('src/thoughts/reading/**/*.md').filter(visible).sort(dated));
   eleventyConfig.addCollection('workingOn', (api) => [
