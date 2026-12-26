@@ -1,9 +1,8 @@
 ---
 title: "ICDuel"
 description: "A vibecoded web app inspired by DSMDuel, adapted for Europe's WHO ICD-11 classification. Features blind-code clinical reasoning duels, Daily Challenge, Survival Run, Speed Blitz, EN/DE localization, multiplayer friend rooms, server-validated leaderboards, and a cloud-automated Gemini question pipeline."
-category: "Vibecoded"
+category: "Neuroscience and Psychiatry"
 tags:
-  - "Vibecoded"
   - "React"
   - "TypeScript"
   - "Cloudflare Pages"
