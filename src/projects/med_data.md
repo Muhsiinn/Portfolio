@@ -1,5 +1,5 @@
 ---
-title: "Klinikum Report Editor"
+title: "Hospital Journal"
 description: "A local tool to track daily wellness metrics, medication dosages, and emotional states over time. Management of mental health data with customizable fields, 9+ chart types, and privacy-preserving PDF export for healthcare providers."
 category: "Neuroscience and Psychiatry"
 tags:
@@ -11,12 +11,13 @@ tags:
   - "CSV"
 status: "Completed"
 featured: false
+archived: true
 draft: false
 ---
 
 ## The Story
 
-The Klinikum Report Editor was created to help manage mental health data in a more organized and visual way. I built this tool to track daily wellness metrics, medication dosages, and emotional states over time. The goal was to create a simple yet powerful interface that could help visualize patterns in mental health data and make it easier to share comprehensive reports with healthcare providers.
+Hospital Journal was created to help manage mental health data in a more organized and visual way. I built this tool to track daily wellness metrics, medication dosages, and emotional states over time. The goal was to create a simple yet powerful interface that could help visualize patterns in mental health data and make it easier to share comprehensive reports with healthcare providers.
 
 ![An abstract line tracing changing observations over time](/assets/images/projects/neuroscience-psychiatry/memory-trace.svg "notebook:caption=Tracing changes over time")
 

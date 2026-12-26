@@ -1,0 +1,70 @@
+---
+layout: layouts/base.njk
+title: Resources
+description: Books, YouTube videos, papers, articles, and links worth sharing.
+permalink: /resources/index.html
+---
+<article class="listing-page resources-page">
+  <header class="page-heading resources-heading">
+    <p class="eyebrow">RESOURCES · {{ resources | length }} {% if resources | length == 1 %}ITEM{% else %}ITEMS{% endif %}</p>
+    <h1>Resources</h1>
+    <p class="lede">YouTube videos, books, papers, and other links worth sharing.</p>
+  </header>
+
+  {% if resources.length %}
+  <div class="resource-filters" role="group" aria-label="Filter resources by type">
+    <button type="button" class="resource-filter is-active" data-filter="all">All</button>
+    <button type="button" class="resource-filter" data-filter="video">Videos</button>
+    <button type="button" class="resource-filter" data-filter="book">Books</button>
+    <button type="button" class="resource-filter" data-filter="paper">Papers</button>
+    <button type="button" class="resource-filter" data-filter="article">Articles</button>
+    <button type="button" class="resource-filter" data-filter="other">Other</button>
+  </div>
+
+  <ol class="resource-list" id="resource-list">
+    {% for item in resources %}
+    {% set rawType = (item.type or 'other') | lower %}
+    {% set filterGroup = 'other' %}
+    {% if 'video' in rawType or 'youtube' in rawType or 'lecture' in rawType or 'talk' in rawType %}
+      {% set filterGroup = 'video' %}
+    {% elif 'book' in rawType %}
+      {% set filterGroup = 'book' %}
+    {% elif 'paper' in rawType or 'journal' in rawType or 'preprint' in rawType %}
+      {% set filterGroup = 'paper' %}
+    {% elif 'article' in rawType or 'essay' in rawType or 'blog' in rawType or 'post' in rawType %}
+      {% set filterGroup = 'article' %}
+    {% endif %}
+    <li class="resource-item" data-resource-group="{{ filterGroup }}">
+      <div class="resource-main">
+        <div class="resource-meta-row">
+          <span class="working-kind">{{ (item.type or 'Link') | upper }}</span>
+          {% if item.topic %}<span class="resource-topic">{{ item.topic }}</span>{% endif %}
+        </div>
+        <h2>
+          {% if item.url %}
+          <a href="{{ item.url }}" rel="external noopener noreferrer" target="_blank">{{ item.title }} <span aria-hidden="true">↗</span></a>
+          {% else %}
+          {{ item.title }}
+          {% endif %}
+        </h2>
+        {% if item.author %}<p class="resource-author">{{ item.author }}</p>{% endif %}
+        {% if item.note %}<p class="resource-note">{{ item.note }}</p>{% endif %}
+        {% if item.embedUrl %}
+        <div class="resource-embed">
+          <iframe src="{{ item.embedUrl }}" title="{{ item.title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        {% endif %}
+        {% if item.readingNote %}<a class="resource-note-link" href="{{ item.readingNote | url }}">Read my notes →</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="resource-empty-filter" id="resource-empty-filter" hidden>Nothing in this category yet.</p>
+  {% else %}
+  <section class="gallery-empty-state">
+    <p class="eyebrow">EMPTY</p>
+    <h2>No resources shared yet.</h2>
+    <p>Videos, books, papers, and other links will appear here once added.</p>
+  </section>
+  {% endif %}
+</article>

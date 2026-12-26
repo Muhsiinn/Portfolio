@@ -7,13 +7,15 @@ Everything you write lives under `src/`. Nothing you write belongs in `_site/` �
 | What you're writing | Put the file in | Page URL |
 | --- | --- | --- |
 | A project | `src/projects/` | `/projects/<filename>/` |
-| An essay or longer reflection | `src/thoughts/blogs/` | `/thoughts/blogs/<filename>/` |
-| A note about a book, paper, or article | `src/thoughts/reading/` | `/thoughts/reading/<filename>/` |
-| A short observation, letter, or discovery | `src/thoughts/notes/` | `/thoughts/notes/<filename>/` |
-| One day's entries | `src/thoughts/notes/daily/YYYY-MM-DD.md` | `/thoughts/notes/daily/YYYY-MM-DD/` |
+| An essay or longer reflection (Essays) | `src/thoughts/blogs/` | `/thoughts/blogs/<filename>/` |
+| A note about a book, paper, or article (Reading) | `src/thoughts/reading/` | `/thoughts/reading/<filename>/` |
+| A short thought, poem, or scribble (Notes) | `src/thoughts/notes/` | `/thoughts/notes/<filename>/` |
+| One day's log entry (Journal) | `src/thoughts/notes/daily/YYYY-MM-DD.md` | `/thoughts/notes/daily/YYYY-MM-DD/` |
+| Gallery photos & videos | `src/gallery/<folder>/` | `/gallery/<folder>/` |
+| Shared resources (videos, books, papers, links) | `src/_data/resources.json` | `/resources/` |
 | An image used on a page | `src/assets/images/` | `/assets/images/...` |
 
-Quick rule: **finished thought → Blogs; tied to a source → Reading Notes; small thought → Notes.**
+Quick rule: **long-form → Essays; tied to a source → Reading; short piece → Notes; dated log → Journal; photos/videos → Gallery.**
 
 Folders that are *not* for new writing:
 
@@ -120,6 +122,75 @@ $$
 ```
 
 Use fenced code blocks with a language identifier for syntax highlighting. Mathematical expressions inside fenced code remain literal code.
+
+## Gallery
+
+Every subfolder inside `src/gallery/` automatically becomes a gallery page at `/gallery/<folder>/`.
+
+```text
+src/gallery/
+  austria-2026/
+    mountain.jpg
+    lake.webp
+    clip.mp4
+    folder.json      # optional
+```
+
+Supported formats:
+- **Images**: `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif`, `.svg`
+- **Videos**: `.mp4`, `.webm`, `.mov`, `.m4v`, `.ogv`
+
+Optional `folder.json` inside a folder lets you override the title, description, or cover image:
+
+```json
+{
+  "title": "Austria 2026",
+  "description": "Mountains, trains, and quiet evenings.",
+  "cover": "mountain.jpg"
+}
+```
+
+Terminal shortcut to copy files into a folder and rebuild:
+
+```bash
+./scripts/gallery.sh austria-2026 ~/Pictures/mountain.jpg ~/Videos/clip.mp4
+./scripts/gallery.sh --no-build sketches ~/Downloads/page1.png
+```
+
+Because the site is hosted statically on GitHub Pages, commit and push changes in `src/gallery/` to publish them.
+
+## Resources
+
+Shared links (YouTube videos, books, papers, articles, tools, etc.) live in `src/_data/resources.json` and appear on `/resources/` with category filters.
+
+Add a new entry to the JSON array:
+
+```json
+{
+  "title": "But what is a neural network?",
+  "author": "3Blue1Brown",
+  "type": "YouTube",
+  "topic": "Artificial Intelligence",
+  "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/aircAruvnKk",
+  "note": "Clear visual intuition for how neural networks learn."
+}
+```
+
+- `type` controls the badge and filter group:
+  - `YouTube`, `Video`, `Lecture`, `Talk` → **Videos**
+  - `Book` → **Books**
+  - `Paper`, `Journal`, `Preprint` → **Papers**
+  - `Article`, `Essay`, `Blog`, `Post` → **Articles**
+  - Anything else → **Other**
+- `embedUrl` (optional) renders a responsive 16:9 video player inline (for YouTube, use `https://www.youtube-nocookie.com/embed/<VIDEO_ID>`).
+- `readingNote` (optional) adds a `Read my notes →` link to an internal page (for example `"/thoughts/reading/mens_search_for_meaning/"`).
+
+## German translation (`EN` / `DE`)
+
+The header **DE / EN** button switches UI labels, navigation, section headings, empty states, and the About bio between English and German using `localStorage` (`notebook-lang`).
+
+To add or tweak a translation, edit the `DE` dictionary inside `src/assets/js/site.js`. Each key is the exact English text string, and its value is the German replacement.
 
 ## If a file does not appear
 

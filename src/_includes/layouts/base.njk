@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | url }}">
   <title>{{ pageTitle or title or site.shortName }}</title>
   {% if description %}<meta name="description" content="{{ description }}">{% endif %}
   <link rel="canonical" href="{{ site.url }}{{ page.url | url }}">
@@ -22,8 +23,8 @@
     "author": { "@type": "Person", "name": {{ site.name | jsonSafe | safe }} }
   }</script>
   <link rel="alternate" type="application/atom+xml" title="Muhsin's notebook" href="{{ '/feed.xml' | url }}">
-  <link rel="alternate" type="application/atom+xml" title="Blogs" href="{{ '/thoughts/blogs/feed.xml' | url }}">
-  <link rel="alternate" type="application/atom+xml" title="Reading Notes" href="{{ '/thoughts/reading/feed.xml' | url }}">
+  <link rel="alternate" type="application/atom+xml" title="Essays" href="{{ '/thoughts/blogs/feed.xml' | url }}">
+  <link rel="alternate" type="application/atom+xml" title="Reading" href="{{ '/thoughts/reading/feed.xml' | url }}">
   <link rel="alternate" type="application/atom+xml" title="Notes" href="{{ '/thoughts/notes/feed.xml' | url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | url }}">
   {% if content and content.includes('class="katex"') %}
@@ -44,10 +45,13 @@
     <a class="wordmark" href="{{ '/' | url }}" aria-label="Muhsin's notebook home">m<span>.</span></a>
     <nav aria-label="Main navigation">
       <a href="{{ '/projects/' | url }}" {% if page.url.startsWith('/projects') %}aria-current="page"{% endif %}>Projects</a>
-      <a href="{{ '/thoughts/' | url }}" {% if page.url.startsWith('/thoughts') or page.url.startsWith('/notes') %}aria-current="page"{% endif %}>Thoughts</a>
+      <a href="{{ '/thoughts/' | url }}" {% if page.url.startsWith('/thoughts') or page.url.startsWith('/notes') %}aria-current="page"{% endif %}>Writing</a>
+      <a href="{{ '/gallery/' | url }}" {% if page.url.startsWith('/gallery') %}aria-current="page"{% endif %}>Gallery</a>
+      <a href="{{ '/resources/' | url }}" {% if page.url.startsWith('/resources') %}aria-current="page"{% endif %}>Resources</a>
       <a href="{{ '/about/' | url }}" {% if page.url.startsWith('/about') %}aria-current="page"{% endif %}>About</a>
     </nav>
     <div class="header-controls">
+      <button class="header-btn lang-toggle" type="button" aria-label="Switch language to German" title="English / Deutsch"><span class="lang-label">DE</span></button>
       <button class="header-btn pdf-btn" type="button" aria-label="Save page as PDF" title="Save page as PDF (Print)"><span aria-hidden="true">↘</span><span class="toggle-label">PDF</span></button>
       <button class="header-btn present-btn" type="button" aria-label="Toggle presentation mode" title="Presentation mode (Shift+P)"><span aria-hidden="true">⤢</span><span class="toggle-label">Present</span></button>
       <button class="header-btn theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><span aria-hidden="true">◐</span><span class="toggle-label">Theme</span></button>

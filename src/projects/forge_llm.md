@@ -11,6 +11,7 @@ tags:
   - "React"
 status: "Completed"
 featured: true
+archived: true
 draft: false
 github: "https://github.com/Muhsiinn/forge-llm"
 ---

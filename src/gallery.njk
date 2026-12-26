@@ -1,0 +1,55 @@
+---
+layout: layouts/base.njk
+title: Gallery
+description: Folders of photos and videos from Muhsin's notebook.
+permalink: /gallery/index.html
+---
+<article class="listing-page gallery-page">
+  <header class="page-heading gallery-heading">
+    <div>
+      <p class="eyebrow">GALLERY · {{ gallery.folders | length }} {% if gallery.folders | length == 1 %}FOLDER{% else %}FOLDERS{% endif %} · {{ gallery.totalItems }} {% if gallery.totalItems == 1 %}ITEM{% else %}ITEMS{% endif %}</p>
+      <h1>Gallery</h1>
+      <p class="lede">Photos and videos, organized into folders.</p>
+    </div>
+  </header>
+
+  {% if gallery.folders.length %}
+  <section class="gallery-folder-grid" aria-label="Gallery folders">
+    {% for folder in gallery.folders %}
+    <a class="gallery-folder-card" href="{{ folder.url | url }}">
+      <div class="gallery-folder-thumb">
+        {% if folder.cover %}
+          {% if folder.cover.type == 'video' %}
+            <video src="{{ folder.cover.src | url }}" preload="metadata" muted playsinline aria-hidden="true"></video>
+            <span class="gallery-badge">VIDEO</span>
+          {% else %}
+            <img src="{{ folder.cover.src | url }}" alt="{{ folder.title }}" loading="lazy" decoding="async">
+          {% endif %}
+        {% else %}
+          <div class="gallery-folder-empty">Empty folder</div>
+        {% endif %}
+      </div>
+      <div class="gallery-folder-meta">
+        <div class="gallery-folder-top">
+          <h2>{{ folder.title }}</h2>
+          <span class="gallery-folder-arrow" aria-hidden="true">↗</span>
+        </div>
+        {% if folder.description %}<p class="gallery-folder-desc">{{ folder.description }}</p>{% endif %}
+        <p class="gallery-folder-count">
+          {% if folder.photoCount %}{{ folder.photoCount }} {% if folder.photoCount == 1 %}photo{% else %}photos{% endif %}{% endif %}
+          {% if folder.photoCount and folder.videoCount %} · {% endif %}
+          {% if folder.videoCount %}{{ folder.videoCount }} {% if folder.videoCount == 1 %}video{% else %}videos{% endif %}{% endif %}
+          {% if not folder.count %}0 items{% endif %}
+        </p>
+      </div>
+    </a>
+    {% endfor %}
+  </section>
+  {% else %}
+  <section class="gallery-empty-state">
+    <p class="eyebrow">EMPTY</p>
+    <h2>Nothing in the gallery yet.</h2>
+    <p>Folders of photos and videos will appear here once added.</p>
+  </section>
+  {% endif %}
+</article>

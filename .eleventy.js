@@ -101,7 +101,9 @@ module.exports = function (eleventyConfig) {
       return '<figure class="notebook-figure">' + responsiveImage + captionHtml + '</figure>';
     };
   });
+  eleventyConfig.ignores.add('src/gallery/**/*.md');
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
+  eleventyConfig.addPassthroughCopy('src/gallery/**/*.{jpg,jpeg,png,webp,gif,avif,svg,mp4,webm,mov,m4v,ogv,JPG,JPEG,PNG,WEBP,GIF,AVIF,SVG,MP4,WEBM,MOV,M4V,OGV}');
   eleventyConfig.addPassthroughCopy({ 'node_modules/katex/dist/katex.min.css': 'assets/css/katex.css' });
   eleventyConfig.addPassthroughCopy({ 'node_modules/katex/dist/fonts': 'assets/css/fonts' });
   eleventyConfig.addPassthroughCopy({ 'src/robots.txt': 'robots.txt' });

@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
-title: Reading Notes
-description: Reading notes connected to books, papers, and articles.
+title: Reading
+description: Notes connected to books, papers, and articles.
 permalink: /thoughts/reading/index.html
 ---
-<article class="listing-page"><header class="page-heading"><a class="back-link" href="{{ '/thoughts/' | url }}">← Thoughts</a><p class="eyebrow">THOUGHTS / SOURCES</p><h1>Reading Notes</h1></header><ol class="entry-list">{% for item in collections.readingNotes %}<li><a class="project-row" href="{{ item.url | url }}"><span class="row-number">{{ loop.index }}</span><span class="row-title">{{ item.data.title }}{% if item.data.description or item.data.sourceTitle %}<span class="project-peek">{% if item.data.description %}{{ item.data.description }}{% endif %}{% if item.data.sourceTitle %}{% if item.data.description %} · {% endif %}{{ item.data.sourceTitle }}{% endif %}</span>{% endif %}</span><time class="row-status">{{ item.data.date | date }}</time><span class="row-arrow" aria-hidden="true">↗</span></a></li>{% else %}<li class="entry-empty">{{ site.emptySection }}</li>{% endfor %}</ol></article>
+<article class="listing-page"><header class="page-heading"><a class="back-link" href="{{ '/thoughts/' | url }}">← Writing</a><p class="eyebrow">WRITING / READING</p><h1>Reading</h1><p class="lede">Notes tied to books, papers, and articles.</p></header><ol class="entry-list">{% for item in collections.readingNotes %}<li><a class="project-row" href="{{ item.url | url }}"><span class="row-number">{{ loop.index }}</span><span class="row-title">{{ item.data.title }}{% if item.data.description or item.data.sourceTitle %}<span class="project-peek">{% if item.data.description %}{{ item.data.description }}{% endif %}{% if item.data.sourceTitle %}{% if item.data.description %} · {% endif %}{{ item.data.sourceTitle }}{% endif %}</span>{% endif %}</span><time class="row-status">{{ item.data.date | date }}</time><span class="row-arrow" aria-hidden="true">↗</span></a></li>{% else %}<li class="entry-empty">{{ site.emptySection }}</li>{% endfor %}</ol></article>

@@ -9,14 +9,27 @@ permalink: /
     <p class="eyebrow">FIELD NOTES</p>
     <h1>A notebook for<br><em>figuring things out.</em></h1>
     <p class="lede">{{ site.bio }}</p>
-    <div class="home-links"><a href="{{ '/about/' | url }}">About <span aria-hidden="true">↗</span></a><a href="{{ '/thoughts/' | url }}">Thoughts <span aria-hidden="true">↗</span></a></div>
+    <div class="home-links"><a href="{{ '/thoughts/' | url }}">Writing <span aria-hidden="true">↗</span></a><a href="{{ '/gallery/' | url }}">Gallery <span aria-hidden="true">↗</span></a><a href="{{ '/about/' | url }}">About <span aria-hidden="true">↗</span></a></div>
   </section>
-  <div class="home-right-col">
   <figure class="home-study">
     <picture><source type="image/webp" srcset="{{ '/assets/images/home/brain-study-480.webp' | url }} 480w, {{ '/assets/images/home/brain-study-800.webp' | url }} 800w, {{ '/assets/images/home/brain-study.webp' | url }} 1200w" sizes="(max-width: 680px) calc(100vw - 68px), (max-width: 1080px) 48vw, 450px"><img src="{{ '/assets/images/home/brain-study.webp' | url }}" alt="Graphite study of a human brain on warm paper" width="1200" height="800" fetchpriority="high"></picture>
     <figcaption>Fig. 01 <span>— a study of the thinking organ</span></figcaption>
     <span class="scribble" aria-hidden="true">still a lot to learn ↗</span>
   </figure>
+</div>
+
+<div class="home-study-band">
+  <aside class="home-marginalia" aria-label="Intellectual influences and active inquiries">
+    <p class="eyebrow">MARGINALIA — INTELLECTUAL FIELD INDEX</p>
+    <ul class="marginalia-list">
+      <li><a href="{{ '/thoughts/reading/mens_search_for_meaning/' | url }}">Viktor Frankl</a> <span>— logotherapy &amp; meaning</span></li>
+      <li>Carl Jung <span>— archetypes &amp; the unconscious</span></li>
+      <li>Friedrich Nietzsche <span>— will &amp; amor fati</span></li>
+      <li>Sigmund Freud <span>— psychoanalysis &amp; drives</span></li>
+      <li>Sylvia Plath <span>— the interior life, rendered</span></li>
+    </ul>
+    <p class="marginalia-inquiries">Active inquiries: neural plasticity · consciousness · computational models of meaning · where minds and machines converge.</p>
+  </aside>
 
   <figure class="home-study neuron-study" id="neuron-figure" aria-label="Anatomical neuron illustration">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 600" role="img" aria-labelledby="neuron-title neuron-desc" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="neuron-svg" id="neuron-svg">
@@ -120,19 +133,6 @@ permalink: /
     </svg>
     <figcaption>Fig. 02 <span>— synaptic pathways &amp; plasticity</span><span class="neuron-mv" id="neuron-mv" aria-live="polite" aria-atomic="true">−70 mV</span></figcaption>
   </figure>
-
-  <aside class="home-marginalia" aria-label="Intellectual influences and active inquiries">
-    <p class="eyebrow">MARGINALIA — INTELLECTUAL FIELD INDEX</p>
-    <ul class="marginalia-list">
-      <li><a href="{{ '/thoughts/reading/mens_search_for_meaning/' | url }}">Viktor Frankl</a> <span>— logotherapy &amp; meaning</span></li>
-      <li>Carl Jung <span>— archetypes &amp; the unconscious</span></li>
-      <li>Friedrich Nietzsche <span>— will &amp; amor fati</span></li>
-      <li>Sigmund Freud <span>— psychoanalysis &amp; drives</span></li>
-      <li>Sylvia Plath <span>— the interior life, rendered</span></li>
-    </ul>
-    <p class="marginalia-inquiries">Active inquiries: neural plasticity · consciousness · computational models of meaning · where minds and machines converge.</p>
-  </aside>
-  </div>
 </div>
 
 <div class="home-now-grid">
@@ -152,7 +152,7 @@ permalink: /
 </section>
 
 <section class="home-section reading-now" aria-labelledby="reading-now-heading">
-  <div class="section-heading"><p class="eyebrow">ON MY MIND</p><h2 id="reading-now-heading">Currently reading / hyperfixating</h2><a href="{{ '/thoughts/reading/' | url }}">Reading notes <span aria-hidden="true">↗</span></a></div>
+  <div class="section-heading"><p class="eyebrow">ON MY MIND</p><h2 id="reading-now-heading">Currently reading / hyperfixating</h2><a href="{{ '/thoughts/reading/' | url }}">Reading <span aria-hidden="true">↗</span></a></div>
   <div class="working-list">
     <article class="working-item"><span class="working-kind">HYPERFIXATION</span><div><h3>Neural and custom libraries</h3><p>Building neural network and custom libraries in C and Fortran.</p></div></article>
     {% for item in collections.readingNow %}<article class="working-item"><span class="working-kind">READING</span><div><h3><a href="{{ item.url | url }}">{{ item.data.sourceTitle or item.data.title }} <span aria-hidden="true">↗</span></a></h3>{% if item.data.sourceAuthor %}<p>by {{ item.data.sourceAuthor }}</p>{% elif item.data.description %}<p>{{ item.data.description }}</p>{% endif %}</div>{% if item.data.dateRead %}<time>{{ item.data.dateRead | date }}</time>{% endif %}</article>{% endfor %}
@@ -161,12 +161,12 @@ permalink: /
 </div>
 
 <section class="home-section recent-writing" aria-labelledby="recent-writing-heading">
-  <div class="section-heading"><p class="eyebrow">LATEST PAGES</p><h2 id="recent-writing-heading">Recent writing</h2><a href="{{ '/thoughts/' | url }}">All thoughts <span aria-hidden="true">↗</span></a></div>
+  <div class="section-heading"><p class="eyebrow">LATEST PAGES</p><h2 id="recent-writing-heading">Recent writing</h2><a href="{{ '/thoughts/' | url }}">All writing <span aria-hidden="true">↗</span></a></div>
   {% if collections.thoughts.length %}
   <div class="working-list">
     {% for item in collections.thoughts | limit(5) %}
     <article class="working-item">
-      <span class="working-kind">{% if item.data.type == 'reading-note' %}READING NOTE{% elif item.data.type == 'blog' %}BLOG{% elif item.data.type == 'daily-note' %}DAILY NOTE{% else %}NOTE{% endif %}</span>
+      <span class="working-kind">{% if item.data.type == 'reading-note' %}READING{% elif item.data.type == 'blog' %}ESSAY{% elif item.data.type == 'daily-note' %}JOURNAL{% else %}NOTE{% endif %}</span>
       <div><h3><a href="{{ item.url | url }}">{{ item.data.title }} <span aria-hidden="true">↗</span></a></h3>{% if item.data.description %}<p>{{ item.data.description }}</p>{% endif %}</div>
       {% if item.data.date %}<time>{{ item.data.date | date }}</time>{% endif %}
     </article>

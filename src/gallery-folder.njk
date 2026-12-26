@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: gallery.folders
+  size: 1
+  alias: folder
+permalink: "/gallery/{{ folder.slug }}/index.html"
+eleventyComputed:
+  title: "{{ folder.title }} — Gallery"
+  description: "{{ folder.description or ('Photos and videos in ' + folder.title + '.') }}"
+---
+<article class="listing-page gallery-page">
+  <header class="page-heading">
+    <a class="back-link" href="{{ '/gallery/' | url }}">← Gallery</a>
+    <p class="eyebrow">GALLERY / {{ folder.dirName }}</p>
+    <h1>{{ folder.title }}</h1>
+    {% if folder.description %}<p class="lede">{{ folder.description }}</p>{% endif %}
+    <p class="gallery-folder-summary">
+      {% if folder.photoCount %}{{ folder.photoCount }} {% if folder.photoCount == 1 %}photo{% else %}photos{% endif %}{% endif %}
+      {% if folder.photoCount and folder.videoCount %} · {% endif %}
+      {% if folder.videoCount %}{{ folder.videoCount }} {% if folder.videoCount == 1 %}video{% else %}videos{% endif %}{% endif %}
+      {% if not folder.count %}0 items{% endif %}
+    </p>
+  </header>
+
+  {% if folder.items.length %}
+  <section class="gallery-media-grid" data-gallery-grid aria-label="Media in {{ folder.title }}">
+    {% for item in folder.items %}
+    <figure class="gallery-media-item" data-media-type="{{ item.type }}" data-media-src="{{ item.src | url }}" data-media-label="{{ item.label }}">
+      {% if item.type == 'video' %}
+      <div class="gallery-media-frame gallery-video-frame">
+        <video src="{{ item.src | url }}" controls preload="metadata" playsinline></video>
+        <button type="button" class="gallery-expand-btn" aria-label="Open {{ item.label }} in lightbox" title="Fullscreen">⤢</button>
+      </div>
+      {% else %}
+      <button type="button" class="gallery-media-frame gallery-image-trigger" aria-label="Open {{ item.label }}">
+        <img src="{{ item.src | url }}" alt="{{ item.label }}" loading="lazy" decoding="async">
+      </button>
+      {% endif %}
+      <figcaption>
+        <span>{{ item.label }}</span>
+        <span class="gallery-ext">{{ item.ext }}</span>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </section>
+  {% else %}
+  <section class="gallery-empty-state">
+    <p class="eyebrow">EMPTY FOLDER</p>
+    <p>No photos or videos in this folder yet.</p>
+  </section>
+  {% endif %}
+</article>

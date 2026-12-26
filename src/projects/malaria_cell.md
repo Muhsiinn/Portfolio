@@ -10,6 +10,7 @@ tags:
   - "Matplotlib"
 status: "Completed"
 featured: false
+archived: true
 draft: false
 ---
 

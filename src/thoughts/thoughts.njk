@@ -1,38 +1,43 @@
 ---
 layout: layouts/base.njk
-title: Thoughts
-description: Blogs, reading notes, daily entries, and small observations from Muhsin's notebook.
+title: Writing
+description: Essays, reading notes, short notes, and dated journal entries from Muhsin's notebook.
 permalink: /thoughts/index.html
 ---
 <article class="listing-page thoughts-page">
   {% set blogItems = collections.blogs %}
   {% set readingItems = collections.readingNotes %}
   {% set noteItems = collections.notes %}
-  {% set dailyItems = collections.dailyNotes %}
+  {% set dailyItems = collections.dailyNotes | reverse %}
   {% set categories = [
-    {title:'Blogs', href:'/thoughts/blogs/', items:blogItems, mark:'01'},
-    {title:'Reading Notes', href:'/thoughts/reading/', items:readingItems, mark:'02'},
-    {title:'Notes', href:'/thoughts/notes/', items:noteItems, mark:'03'}
+    {title:'Essays', summary:'Long-form reflections, guides, and finished pieces.', href:'/thoughts/blogs/', items:blogItems, mark:'01'},
+    {title:'Reading', summary:'Notes tied to books, papers, and articles.', href:'/thoughts/reading/', items:readingItems, mark:'02'},
+    {title:'Notes', summary:'Short thoughts, poems, and loose scribbles.', href:'/thoughts/notes/', items:noteItems, mark:'03'},
+    {title:'Journal', summary:'Dated daily logs from the notebook.', href:'/thoughts/notes/daily/', items:dailyItems, mark:'04'}
   ] %}
   <header class="thoughts-intro">
-    <div><p class="eyebrow">MUHSIN'S NOTEBOOK · {{ collections.thoughts | length }} ENTRIES</p><h1>Thoughts</h1></div>
+    <div>
+      <p class="eyebrow">MUHSIN'S NOTEBOOK · {{ collections.thoughts | length }} ENTRIES</p>
+      <h1>Writing</h1>
+      <p class="lede">Everything written lives here in four clear shelves—no overlapping folders.</p>
+    </div>
   </header>
-  <section class="thought-category-grid" aria-label="Writing categories">
+  <section class="thought-category-grid thought-category-grid-4" aria-label="Writing categories">
     {% for category in categories %}{% set recent = category.items[0] %}
     {% set count = category.items | length %}
-    {% if category.title == 'Notes' %}{% set dailyCount = dailyItems | length %}{% set count = count + dailyCount %}{% if not recent and dailyItems | length %}{% set recent = dailyItems[0] %}{% endif %}{% endif %}
     <article class="thought-category thought-category-{{ loop.index }}">
-      <div class="thought-category-top"><span class="eyebrow">{{ category.mark }} / 03</span><span class="thought-count">{{ count }} {% if count == 1 %}entry{% else %}entries{% endif %}</span></div>
+      <div class="thought-category-top"><span class="eyebrow">{{ category.mark }} / 04</span><span class="thought-count">{{ count }} {% if count == 1 %}entry{% else %}entries{% endif %}</span></div>
       <h2><a href="{{ category.href | url }}">{{ category.title }}<span aria-hidden="true"> ↗</span></a></h2>
+      <p class="thought-category-desc">{{ category.summary }}</p>
       {% if recent %}<a class="thought-representative" href="{{ recent.url | url }}"><span class="eyebrow">LATEST</span><strong>{{ recent.data.title }}</strong><time>{{ recent.data.date | date }}</time></a>
-      {% else %}<span class="thought-representative thought-empty lazy-placeholder"><span class="eyebrow">PLACEHOLDER</span><strong>{{ site.emptySection }}</strong></span>{% endif %}
+      {% else %}<span class="thought-representative thought-empty lazy-placeholder"><span class="eyebrow">EMPTY</span><strong>Nothing here yet.</strong></span>{% endif %}
       <a class="thought-archive-link" href="{{ category.href | url }}">Browse {{ category.title }} <span aria-hidden="true">→</span></a>
     </article>{% endfor %}
   </section>
   <section class="thought-recent-section">
-    <header class="thought-feed-heading"><div><p class="eyebrow">RECENTLY WRITTEN</p><h2>Loose pages, in time</h2></div><a href="{{ '/thoughts/archive/' | url }}">Browse the archive <span aria-hidden="true">↗</span></a></header>
+    <header class="thought-feed-heading"><div><p class="eyebrow">CHRONOLOGICAL</p><h2>Recent writing</h2></div><a href="{{ '/thoughts/archive/' | url }}">Browse the archive <span aria-hidden="true">↗</span></a></header>
     <div class="thought-feed">{% for item in collections.thoughts | limit(8) %}
-      {% set label = 'Blog' %}{% if item.data.type == 'reading-note' %}{% set label = 'Reading note' %}{% elif item.data.type == 'daily-note' or item.data.type == 'note' %}{% set label = 'Note' %}{% endif %}
+      {% set label = 'Essay' %}{% if item.data.type == 'reading-note' %}{% set label = 'Reading' %}{% elif item.data.type == 'daily-note' %}{% set label = 'Journal' %}{% elif item.data.type == 'note' %}{% set label = 'Note' %}{% endif %}
       <article class="thought-feed-item"><a href="{{ item.url | url }}"><span class="thought-feed-meta"><span>{{ label }}</span><time>{{ item.data.date | date }}</time></span><span class="thought-feed-copy"><strong>{{ item.data.title }}</strong>{% if item.data.description %}<span>{{ item.data.description }}</span>{% endif %}</span><span class="thought-feed-arrow" aria-hidden="true">↗</span></a></article>
     {% else %}<p class="muted lazy-placeholder">{{ site.emptySection }}</p>{% endfor %}</div>
   </section>

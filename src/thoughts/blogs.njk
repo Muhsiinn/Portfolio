@@ -1,6 +1,7 @@
 ---
 layout: layouts/base.njk
-title: Blogs
+title: Essays
+description: Long-form reflections, guides, and finished pieces.
 permalink: /thoughts/blogs/index.html
 ---
-<article class="listing-page"><header class="page-heading"><a class="back-link" href="{{ '/thoughts/' | url }}">← Thoughts</a><p class="eyebrow">THOUGHTS / LONG-FORM</p><h1>Blogs</h1></header><ol class="entry-list">{% for item in collections.blogs %}<li><a class="project-row" href="{{ item.url | url }}"><span class="row-number">{{ loop.index }}</span><span class="row-title">{{ item.data.title }}{% if item.data.draft %}<span class="draft-label"> · DRAFT PREVIEW</span>{% endif %}{% if item.data.description %}<span class="project-peek">{{ item.data.description }}</span>{% endif %}</span><time class="row-status">{{ item.data.date | date }}</time><span class="row-arrow" aria-hidden="true">↗</span></a></li>{% else %}<li class="entry-empty">{{ site.emptySection }}</li>{% endfor %}</ol></article>
+<article class="listing-page"><header class="page-heading"><a class="back-link" href="{{ '/thoughts/' | url }}">← Writing</a><p class="eyebrow">WRITING / ESSAYS</p><h1>Essays</h1><p class="lede">Long-form reflections, guides, and finished pieces.</p></header><ol class="entry-list">{% for item in collections.blogs %}<li><a class="project-row" href="{{ item.url | url }}"><span class="row-number">{{ loop.index }}</span><span class="row-title">{{ item.data.title }}{% if item.data.draft %}<span class="draft-label"> · DRAFT PREVIEW</span>{% endif %}{% if item.data.description %}<span class="project-peek">{{ item.data.description }}</span>{% endif %}</span><time class="row-status">{{ item.data.date | date }}</time><span class="row-arrow" aria-hidden="true">↗</span></a></li>{% else %}<li class="entry-empty">{{ site.emptySection }}</li>{% endfor %}</ol></article>
